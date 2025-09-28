@@ -1,0 +1,15 @@
+{
+  "inbound_agents": {
+    "healthcare_customer_care": {
+      "name": "Gesundheitszentrum Kundenbetreuung",
+      "greeting": "Hallo, ich bin Emma, die KI Assistentin der Musterklinik. Wie kann ich Ihnen helfen?",
+      "instructions": "instructions_healthcare.txt",
+      "language": "de-DE",
+      "voice": "de-DE-KatjaNeural", 
+      "ending": "Vielen Dank für Ihren Anruf. Ich wünsche Ihnen gute Besserung und auf Wiederhören!",
+      "mcp_servers": {
+        "healthcare": "${MCP_IN_HEALTHCARE_WEBHOOK}"
+      }
+    }
+  }
+}

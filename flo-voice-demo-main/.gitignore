@@ -1,0 +1,54 @@
+# Environment variables
+.env
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+
+app11aug.py
+aug.py
+fix_debug.py
+trt.txt
+
+ansers.txt
+# Logs
+log.txt
+logs/
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+PromptingRobert/
+
+# One-time setup scripts (already executed in LiveKit cloud)
+dispatch_rule.py
+
+# IDE files
+.vscode/
+.idea/
+.DS_Storeprod/
+deploy.sh
+docker-compose.prod.yml
+docker-hub-manager.sh
+docker-compose.yml
+docker-compose.prod.yml
+docker-hub-manager.sh
+docker-compose.yml
+docker-compose.prod.yml
+docker-hub-manager.sh
+
+outbound-trunk.json
+fix_dispatch.py
+debug_sip.py
+prod/
+
+# Debug and temporary files
+debug_deploy.py
+fix_dispatch.py
+dispatch_rule.py
+
+livekit-468211-9bc72c4bedc4.json
+feedback_system/
+.DS_Store

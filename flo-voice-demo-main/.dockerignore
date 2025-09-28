@@ -1,0 +1,97 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Development files
+README.md
+*.md
+.env
+.env.example
+.env.local
+.env.development
+.env.test
+.env.production
+
+
+# Logs
+logs/
+*.log
+
+# Docker
+Dockerfile
+docker-compose.yml
+docker-compose.yaml
+.dockerignore
+
+# Documentation
+docs/
+*.rst
+# Exclude specific text files but keep requirements.txt
+README.txt
+CHANGELOG.txt
+LICENSE.txt
+*.md.txt
+
+# Tests
+tests/
+test_*
+*_test.py
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp 
+
+# --- Untracked files (for dev only, remove in production) ---
+.env.production.template
+DEPLOYMENT_GUIDE.md
+Dockerfile.prod
+README.CLIENT.md
+client-onboarding.sh
+deploy.sh
+docker-compose.prod.yml
+docker-hub-manager.sh 

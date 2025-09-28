@@ -1,0 +1,12 @@
+{
+  "trunk": {
+    "name": "twilio-outbound",
+    "address": "siptrunkingaddress",
+    "transport": "SIP_TRANSPORT_AUTO",
+    "numbers": ["+number"],
+    "auth_username": "",
+    "auth_password": "",
+    "include_headers": "SIP_NO_HEADERS",
+    "media_encryption": "SIP_MEDIA_ENCRYPT_DISABLE"
+  }
+}

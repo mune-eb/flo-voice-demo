@@ -1,0 +1,104 @@
+services:
+  # Outbound Agent - Handles UI-triggered calls to customers
+  agent-outbound:
+    container_name: voice-agent-outbound
+    build: .
+    environment:
+      - LIVEKIT_URL=${LIVEKIT_URL}
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+      - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY}
+      - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION}
+      - SIP_OUTBOUND_TRUNK_ID=${SIP_OUTBOUND_TRUNK_ID}
+      - MCP_OUT_REALESTATE_WEBHOOK=${MCP_OUT_REALESTATE_WEBHOOK}
+      - MCP_OUT_ITQUALIFICATION_WEBHOOK=${MCP_OUT_ITQUALIFICATION_WEBHOOK}
+      - MCP_OUT_ENERGY_WEBHOOK=${MCP_OUT_ENERGY_WEBHOOK}
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - voice-network
+    restart: unless-stopped
+    command: ["python", "outbound_agent.py", "start"]
+
+  # Inbound Healthcare Agent - Handles incoming SIP calls for healthcare
+  agent-inbound:
+    container_name: voice-agent-inbound
+    build: .
+    environment:
+      - LIVEKIT_URL=${LIVEKIT_URL}
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+      - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY}
+      - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION}
+      - SIP_INBOUND_TRUNK_ID=${SIP_INBOUND_TRUNK_ID}
+      - CARTESIA_API_KEY=${CARTESIA_API_KEY}
+      - MCP_IN_HEALTHCARE_WEBHOOK=${MCP_IN_HEALTHCARE_WEBHOOK}
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - voice-network
+    restart: unless-stopped
+    command: ["python", "inbound_agent.py", "start"]
+
+  # English Inbound Healthcare Agent - Handles incoming SIP calls for English healthcare
+  agent-inbound-en:
+    container_name: voice-agent-inbound-en
+    build: .
+    environment:
+      - LIVEKIT_URL=${LIVEKIT_URL}
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+      - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY}
+      - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION}
+      - SIP_EN_INBOUND_TRUNK_ID=${SIP_EN_INBOUND_TRUNK_ID}
+      - CARTESIA_API_KEY=${CARTESIA_API_KEY}
+      - MCP_IN_HEALTHCARE_WEBHOOK=${MCP_IN_HEALTHCARE_WEBHOOK}
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - voice-network
+    restart: unless-stopped
+    command: ["python", "inbound_en_agent.py", "start"]
+
+  # Web Interface - UI for making outbound calls
+  web:
+    container_name: voice-web
+    build: .
+    ports:
+      - "8002:8000"
+    environment:
+      - LIVEKIT_URL=${LIVEKIT_URL}
+      - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+      - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+      - UI_USER_NAME=${UI_USER_NAME}
+      - UI_PASSWORD=${UI_PASSWORD}
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - voice-network
+    restart: unless-stopped
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+
+networks:
+  voice-network:
+    driver: bridge
